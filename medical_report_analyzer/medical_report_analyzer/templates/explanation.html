@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simplified Explanation - MedSense AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --accent: #8b5cf6;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* Language Selector */
+        .language-selector {
+            display: flex;
+            gap: 10px;
+            margin: 0 20px;
+        }
+
+        .lang-btn {
+            padding: 5px 15px;
+            border: 2px solid #667eea;
+            background: transparent;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        /* Explanation Container */
+        .explanation-container {
+            padding: 20px;
+        }
+
+        .explanation-container h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #333;
+            text-align: center;
+        }
+
+        /* Split View */
+        .split-view {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .original-panel, .simplified-panel {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .original-text {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        .original-text pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Voice Controls */
+        .voice-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .voice-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .voice-btn i {
+            font-size: 18px;
+        }
+        
+        .btn-play {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-stop {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .btn-stop:hover {
+            background: #dc2626;
+        }
+        
+        .voice-status {
+            text-align: center;
+            margin-top: 10px;
+            color: #4a5568;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .voice-status i {
+            color: #667eea;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* Explanation Toggle */
+        .explanation-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 5px;
+        }
+
+        .toggle-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        /* Explanation Content */
+        .explanation-content {
+            display: none;
+        }
+
+        .explanation-content.active {
+            display: block;
+        }
+
+        .explanation-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .explanation-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .simple-text {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .value-text {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .normal-text {
+            color: #666;
+        }
+
+        /* Telugu Text */
+        .telugu-text {
+            font-family: 'Noto Sans Telugu', 'Gautami', 'Vijaya', sans-serif;
+            line-height: 1.8;
+        }
+
+        /* Navigation Footer */
+        .navigation-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .split-view {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">MedSense AI</div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/upload">New Report</a>
+                <!-- Language Selector -->
+                <div class="language-selector">
+                    <button class="lang-btn" onclick="setLanguage('en')" id="langEn">EN</button>
+                    <button class="lang-btn" onclick="setLanguage('te')" id="langTe">తె</button>
+                </div>
+                <a href="/logout">Logout</a>
+            </div>
+        </nav>
+
+        <div class="explanation-container">
+            <h2 id="pageTitle">Simplified Explanation</h2>
+            
+            <!-- Split View -->
+            <div class="split-view">
+                <div class="original-panel">
+                    <h3 id="originalTitle">Original Report Text</h3>
+                    <div class="original-text">
+                        <pre>{{ original }}</pre>
+                    </div>
+                </div>
+                
+                <div class="simplified-panel">
+                    <h3 id="explanationTitle">Plain English Explanation</h3>
+                    
+                    <!-- Explanation Toggle -->
+                    <div class="explanation-toggle">
+                        <button class="toggle-btn active" onclick="setExplanationLevel('simple')" id="simpleBtn">Simple</button>
+                        <button class="toggle-btn" onclick="setExplanationLevel('moderate')" id="moderateBtn">Moderate</button>
+                        <button class="toggle-btn" onclick="setExplanationLevel('detailed')" id="detailedBtn">Detailed</button>
+                    </div>
+                    
+                    <!-- Voice Controls -->
+                    <div class="voice-controls">
+                        <button class="voice-btn btn-play" onclick="startVoice()" id="playButton">
+                            <i class="fas fa-play"></i> <span id="playText">Listen</span>
+                        </button>
+                        
+                        <button class="voice-btn btn-stop" onclick="stopVoice()" id="stopButton" style="display: none;">
+                            <i class="fas fa-stop"></i> <span id="stopText">Stop</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Voice Status -->
+                    <div id="voiceStatus" class="voice-status">
+                        <i class="fas fa-volume-up"></i> <span id="statusText">Speaking...</span>
+                    </div>
+                    
+                    <!-- Simple Explanation -->
+                    <div id="simpleExplanation" class="explanation-content active">
+                        {% for finding in analysis.findings %}
+                        <div class="explanation-card">
+                            <h4 class="term">{{ finding.term|upper }}</h4>
+                            
+                            <!-- English Version -->
+                            <div class="en-content" data-lang="en">
+                                <p class="simple-text">{{ finding.simple_explanation }}</p>
+                                <p class="value-text">Your value: <strong>{{ finding.value }}</strong></p>
+                                <p class="normal-text">What's normal: {{ finding.normal_range }}</p>
+                            </div>
+                            
+                            <!-- Telugu Version -->
+                            <div class="te-content telugu-text" data-lang="te" style="display: none;">
+                                {% if finding.term == 'hemoglobin' %}
+                                    <p class="simple-text">ఎర్ర రక్త కణాలలో ఆక్సిజన్ ను మోసే ప్రోటీన్</p>
+                                {% elif finding.term == 'glucose' %}
+                                    <p class="simple-text">మీ రక్తంలోని చక్కెర మీకు శక్తిని ఇస్తుంది</p>
+                                {% elif finding.term == 'cholesterol' %}
+                                    <p class="simple-text">మీ రక్తంలోని కొవ్వు పదార్థం కణాలను నిర్మిస్తుంది</p>
+                                {% elif finding.term == 'ldl' %}
+                                    <p class="simple-text">చెడు కొలెస్ట్రాల్ ధమనులను మూసివేయగలదు</p>
+                                {% elif finding.term == 'hdl' %}
+                                    <p class="simple-text">మంచి కొలెస్ట్రాల్ చెడు కొలెస్ట్రాల్ ను తొలగించడంలో సహాయపడుతుంది</p>
+                                {% elif finding.term == 'wbc' %}
+                                    <p class="simple-text">తెల్ల రక్త కణాలు ఇన్ఫెక్షన్ తో పోరాడతాయి</p>
+                                {% else %}
+                                    <p class="simple-text">{{ finding.simple_explanation }}</p>
+                                {% endif %}
+                                
+                                <p class="value-text">మీ విలువ: <strong>{{ finding.value }}</strong></p>
+                                <p class="normal-text">సాధారణ పరిధి: {{ finding.normal_range }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <!-- Moderate Explanation -->
+                    <div id="moderateExplanation" class="explanation-content">
+                        {% for finding in analysis.findings %}
+                        <div class="explanation-card">
+                            <h4 class="term">{{ finding.term|upper }}</h4>
+                            
+                            <!-- English Version -->
+                            <div class="en-content" data-lang="en">
+                                <p>{{ finding.simple_explanation }}</p>
+                                <p>This test measures important health markers. Your result is <strong>{{ finding.value }}</strong>.</p>
+                                <p>The normal range is <strong>{{ finding.normal_range }}</strong>.</p>
+                                {% if finding.risk_indicators %}
+                                <p><strong>What this means:</strong> 
+                                    {% if finding.value|float < 12 and finding.term == 'hemoglobin' %}
+                                        {{ finding.risk_indicators.low }}
+                                    {% elif finding.value|float > 100 and finding.term == 'glucose' %}
+                                        {{ finding.risk_indicators.high }}
+                                    {% endif %}
+                                </p>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Telugu Version -->
+                            <div class="te-content telugu-text" data-lang="te" style="display: none;">
+                                {% if finding.term == 'hemoglobin' %}
+                                    <p>ఎర్ర రక్త కణాలలో ఆక్సిజన్ ను మోసే ప్రోటీన్</p>
+                                {% elif finding.term == 'glucose' %}
+                                    <p>మీ రక్తంలోని చక్కెర మీకు శక్తిని ఇస్తుంది</p>
+                                {% elif finding.term == 'cholesterol' %}
+                                    <p>మీ రక్తంలోని కొవ్వు పదార్థం కణాలను నిర్మిస్తుంది</p>
+                                {% else %}
+                                    <p>{{ finding.simple_explanation }}</p>
+                                {% endif %}
+                                
+                                <p>ఈ పరీక్ష ముఖ్యమైన ఆరోగ్య సూచికలను కొలుస్తుంది. మీ ఫలితం <strong>{{ finding.value }}</strong>.</p>
+                                <p>సాధారణ పరిధి <strong>{{ finding.normal_range }}</strong>.</p>
+                                
+                                {% if finding.risk_indicators %}
+                                    {% if finding.value|float < 12 and finding.term == 'hemoglobin' %}
+                                        <p><strong>దీని అర్థం:</strong> రక్తహీనత, ఇనుము లోపం లేదా రక్త నష్టాన్ని సూచించవచ్చు</p>
+                                    {% elif finding.value|float > 100 and finding.term == 'glucose' %}
+                                        <p><strong>దీని అర్థం:</strong> మధుమేహం లేదా ప్రీ-డయాబెటిస్ ను సూచించవచ్చు</p>
+                                    {% endif %}
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <!-- Detailed Explanation -->
+                    <div id="detailedExplanation" class="explanation-content">
+                        {% for finding in analysis.findings %}
+                        <div class="explanation-card">
+                            <h4 class="term">{{ finding.term|upper }}</h4>
+                            
+                            <!-- English Version -->
+                            <div class="en-content" data-lang="en">
+                                <p><strong>What it is:</strong> {{ finding.simple_explanation }}</p>
+                                <p><strong>Your Result:</strong> {{ finding.value }}</p>
+                                <p><strong>Reference Range:</strong> {{ finding.normal_range }}</p>
+                                <p><strong>Clinical Significance:</strong> This marker helps assess 
+                                    {% if finding.term == 'hemoglobin' %}oxygen-carrying capacity and possible anemia.
+                                    {% elif finding.term == 'glucose' %}blood sugar regulation and diabetes risk.
+                                    {% elif finding.term == 'cholesterol' %}cardiovascular health and heart disease risk.
+                                    {% else %}various aspects of your health.
+                                    {% endif %}
+                                </p>
+                            </div>
+                            
+                            <!-- Telugu Version -->
+                            <div class="te-content telugu-text" data-lang="te" style="display: none;">
+                                <p><strong>ఇది ఏమిటి:</strong> 
+                                    {% if finding.term == 'hemoglobin' %}
+                                        ఎర్ర రక్త కణాలలో ఆక్సిజన్ ను మోసే ప్రోటీన్
+                                    {% elif finding.term == 'glucose' %}
+                                        మీ రక్తంలోని చక్కెర మీకు శక్తిని ఇస్తుంది
+                                    {% elif finding.term == 'cholesterol' %}
+                                        మీ రక్తంలోని కొవ్వు పదార్థం కణాలను నిర్మిస్తుంది
+                                    {% else %}
+                                        {{ finding.simple_explanation }}
+                                    {% endif %}
+                                </p>
+                                <p><strong>మీ ఫలితం:</strong> {{ finding.value }}</p>
+                                <p><strong>సాధారణ పరిధి:</strong> {{ finding.normal_range }}</p>
+                                <p><strong>క్లినికల్ ప్రాముఖ్యత:</strong> ఈ మార్కర్ 
+                                    {% if finding.term == 'hemoglobin' %}ఆక్సిజన్ మోసే సామర్థ్యం మరియు రక్తహీనతను అంచనా వేయడానికి సహాయపడుతుంది.
+                                    {% elif finding.term == 'glucose' %}రక్తంలో చక్కెర స్థాయిలు మరియు మధుమేహం ప్రమాదాన్ని అంచనా వేయడానికి సహాయపడుతుంది.
+                                    {% elif finding.term == 'cholesterol' %}గుండె ఆరోగ్యం మరియు గుండె జబ్బుల ప్రమాదాన్ని అంచనా వేయడానికి సహాయపడుతుంది.
+                                    {% else %}మీ ఆరోగ్యంలోని వివిధ అంశాలను అంచనా వేయడానికి సహాయపడుతుంది.
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="navigation-footer">
+                <button class="btn btn-secondary" onclick="window.location.href='/analysis'">← <span id="backText">Back to Analysis</span></button>
+                <button class="btn btn-primary" onclick="window.location.href='/consultation'"><span id="continueText">Continue to Consultation</span> →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Voice control variables
+        let utterance = null;
+        let isSpeaking = false;
+        let currentLanguage = 'en';
+        
+        const playButton = document.getElementById('playButton');
+        const stopButton = document.getElementById('stopButton');
+        const voiceStatus = document.getElementById('voiceStatus');
+        const statusText = document.getElementById('statusText');
+
+        // Language texts
+        const texts = {
+            en: {
+                pageTitle: 'Simplified Explanation',
+                originalTitle: 'Original Report Text',
+                explanationTitle: 'Plain English Explanation',
+                simpleBtn: 'Simple',
+                moderateBtn: 'Moderate',
+                detailedBtn: 'Detailed',
+                playText: 'Listen',
+                stopText: 'Stop',
+                backText: 'Back to Analysis',
+                continueText: 'Continue to Consultation',
+                speaking: 'Speaking...'
+            },
+            te: {
+                pageTitle: 'సరళమైన వివరణ',
+                originalTitle: 'అసలు రిపోర్ట్ టెక్స్ట్',
+                explanationTitle: 'తెలుగు వివరణ',
+                simpleBtn: 'సరళమైన',
+                moderateBtn: 'మధ్యస్థం',
+                detailedBtn: 'వివరణాత్మక',
+                playText: 'వినండి',
+                stopText: 'ఆపండి',
+                backText: 'విశ్లేషణకు వెనుకకు',
+                continueText: 'సంప్రదింపులకు కొనసాగండి',
+                speaking: 'మాట్లాడుతోంది...'
+            }
+        };
+
+        // Set language function
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Update UI text
+            document.getElementById('pageTitle').textContent = texts[lang].pageTitle;
+            document.getElementById('originalTitle').textContent = texts[lang].originalTitle;
+            document.getElementById('explanationTitle').textContent = texts[lang].explanationTitle;
+            document.getElementById('simpleBtn').textContent = texts[lang].simpleBtn;
+            document.getElementById('moderateBtn').textContent = texts[lang].moderateBtn;
+            document.getElementById('detailedBtn').textContent = texts[lang].detailedBtn;
+            document.getElementById('playText').textContent = texts[lang].playText;
+            document.getElementById('stopText').textContent = texts[lang].stopText;
+            document.getElementById('backText').textContent = texts[lang].backText;
+            document.getElementById('continueText').textContent = texts[lang].continueText;
+            statusText.textContent = texts[lang].speaking;
+            
+            // Update active language button
+            document.getElementById('langEn').classList.remove('active');
+            document.getElementById('langTe').classList.remove('active');
+            document.getElementById('lang' + (lang === 'en' ? 'En' : 'Te')).classList.add('active');
+            
+            // Show/hide language content
+            document.querySelectorAll('[data-lang="en"]').forEach(el => {
+                el.style.display = lang === 'en' ? 'block' : 'none';
+            });
+            document.querySelectorAll('[data-lang="te"]').forEach(el => {
+                el.style.display = lang === 'te' ? 'block' : 'none';
+            });
+            
+            // Stop voice when changing language
+            stopVoice();
+        }
+
+        // Set explanation level
+        function setExplanationLevel(level) {
+            // Stop any ongoing voice
+            stopVoice();
+            
+            // Update toggle buttons
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show selected explanation
+            document.querySelectorAll('.explanation-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(level + 'Explanation').classList.add('active');
+        }
+
+        // Start voice
+        function startVoice() {
+            const activeExplanation = document.querySelector('.explanation-content.active');
+            
+            // Get text based on current language
+            const languageContent = activeExplanation.querySelectorAll('[data-lang="' + currentLanguage + '"]');
+            let text = '';
+            
+            if (languageContent.length > 0) {
+                languageContent.forEach(el => {
+                    text += el.innerText + ' ';
+                });
+            } else {
+                text = activeExplanation.innerText;
+            }
+            
+            if (!text) {
+                alert(currentLanguage === 'en' ? 'No text to read' : 'చదవడానికి వచనం లేదు');
+                return;
+            }
+
+            if ('speechSynthesis' in window) {
+                // Stop any ongoing speech
+                window.speechSynthesis.cancel();
+                
+                // Create new utterance
+                utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                // Set language
+                utterance.lang = currentLanguage === 'te' ? 'te-IN' : 'en-US';
+                
+                // Event handlers
+                utterance.onstart = function() {
+                    isSpeaking = true;
+                    playButton.style.display = 'none';
+                    stopButton.style.display = 'inline-flex';
+                    voiceStatus.style.display = 'block';
+                };
+                
+                utterance.onend = function() {
+                    isSpeaking = false;
+                    playButton.style.display = 'inline-flex';
+                    stopButton.style.display = 'none';
+                    voiceStatus.style.display = 'none';
+                };
+                
+                utterance.onerror = function() {
+                    isSpeaking = false;
+                    playButton.style.display = 'inline-flex';
+                    stopButton.style.display = 'none';
+                    voiceStatus.style.display = 'none';
+                };
+                
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert(currentLanguage === 'en' ? 'Text-to-speech not supported' : 'టెక్స్ట్-టు-స్పీచ్ మద్దతు లేదు');
+            }
+        }
+
+        // Stop voice
+        function stopVoice() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                isSpeaking = false;
+                playButton.style.display = 'inline-flex';
+                stopButton.style.display = 'none';
+                voiceStatus.style.display = 'none';
+            }
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.code === 'Space' && !e.target.matches('button, input, textarea')) {
+                e.preventDefault();
+                if (isSpeaking) {
+                    stopVoice();
+                } else {
+                    startVoice();
+                }
+            }
+            if (e.code === 'Escape') {
+                stopVoice();
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setLanguage('en');
+        });
+    </script>
+</body>
+</html>

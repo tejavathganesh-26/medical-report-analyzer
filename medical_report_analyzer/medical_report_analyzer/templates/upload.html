@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Report - Medical Report Simplifier</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">MedSimplify AI</div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/logout">Logout</a>
+            </div>
+        </nav>
+
+        <div class="upload-container">
+            <h2>Upload Your Medical Report</h2>
+            <p class="upload-subtitle">Supported formats: PDF, PNG, JPG (max 16MB)</p>
+            
+            <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                <div class="upload-icon">📄</div>
+                <p>Drag & drop your file here or click to browse</p>
+                <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg" style="display: none;">
+            </div>
+            
+            <div class="upload-options">
+                <button class="btn btn-secondary" onclick="window.location.href='/demo_report'">
+                    Try Demo Report Instead
+                </button>
+            </div>
+            
+            <div class="privacy-note">
+                <p>🔒 Your privacy is important. All files are processed securely and deleted after analysis.</p>
+            </div>
+        </div>
+        
+        <div id="loadingModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="loader"></div>
+                <h3>Analyzing Your Report...</h3>
+                <p>Extracting text and identifying medical terms</p>
+                <div class="progress-steps">
+                    <p>✓ Scanning document</p>
+                    <p>✓ Identifying medical markers</p>
+                    <p>🤖 AI analysis in progress</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const loadingModal = document.getElementById('loadingModal');
+
+        // Handle drag and drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '#2563eb';
+        });
+
+        uploadArea.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '#cbd5e1';
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '#cbd5e1';
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFileUpload(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileUpload(e.target.files[0]);
+            }
+        });
+
+        async function handleFileUpload(file) {
+            // Validate file type
+            const validTypes = ['application/pdf', 'image/png', 'image/jpeg', 'image/jpg'];
+            if (!validTypes.includes(file.type) && !file.name.match(/\.(pdf|png|jpg|jpeg)$/i)) {
+                alert('Please upload a PDF or image file');
+                return;
+            }
+            
+            // Validate file size (16MB)
+            if (file.size > 16 * 1024 * 1024) {
+                alert('File size must be less than 16MB');
+                return;
+            }
+            
+            // Show loading modal
+            loadingModal.style.display = 'flex';
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            try {
+                const response = await fetch('/process_report', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    window.location.href = data.redirect;
+                } else {
+                    alert('Error: ' + data.error);
+                    loadingModal.style.display = 'none';
+                }
+            } catch (error) {
+                alert('Error uploading file: ' + error.message);
+                loadingModal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

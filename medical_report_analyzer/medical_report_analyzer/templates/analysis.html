@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results - Medical Report Simplifier</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">MedSimplify AI</div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/upload">New Report</a>
+                <a href="/logout">Logout</a>
+            </div>
+        </nav>
+
+        <div class="analysis-container">
+            <h2>Your Report Analysis</h2>
+            
+            <!-- Health Risk Indicators -->
+            {% if analysis.risks and analysis.risks|length > 0 %}
+            <div class="risk-section">
+                <h3>⚠️ Health Risk Indicators</h3>
+                <div class="risk-cards">
+                    {% for risk in analysis.risks %}
+                    <div class="risk-card">
+                        <h4>{{ risk.term|upper }}</h4>
+                        <p class="risk-title">{{ risk.risk }}</p>
+                        <p class="risk-advice">{{ risk.advice }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% else %}
+            <div class="risk-section normal">
+                <h3>✅ No Significant Risks Detected</h3>
+                <p>Your results appear to be within normal ranges based on our analysis.</p>
+            </div>
+            {% endif %}
+
+            <!-- Key Findings -->
+            <div class="findings-section">
+                <h3>📊 Key Findings</h3>
+                <div class="findings-list">
+                    {% for finding in analysis.findings %}
+                    <div class="finding-item">
+                        <div class="finding-header">
+                            <span class="finding-term">{{ finding.term|upper }}</span>
+                            <span class="finding-value">{{ finding.value }}</span>
+                        </div>
+                        <p class="finding-explanation">{{ finding.simple_explanation }}</p>
+                        <p class="finding-range">Normal range: {{ finding.normal_range }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="window.location.href='/explanation'">
+                    View Detailed Explanation
+                </button>
+                <button class="btn btn-secondary" onclick="window.location.href='/consultation'">
+                    Doctor Consultation Guide
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

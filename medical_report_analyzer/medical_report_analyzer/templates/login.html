@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MedSense AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            max-width: 420px;
+            width: 100%;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo i {
+            font-size: 48px;
+            color: #6366f1;
+            margin-bottom: 15px;
+        }
+
+        .logo h2 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .logo p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            border: 1px solid #bbf7d0;
+            color: #16a34a;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #374151;
+            font-size: 14px;
+        }
+
+        .form-group label i {
+            color: #6366f1;
+            margin-right: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px #6366f1;
+        }
+
+        .btn-login:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .spinner {
+            display: none;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .spinner i {
+            font-size: 24px;
+            color: #6366f1;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .demo-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .demo-box h3 {
+            font-size: 16px;
+            color: #374151;
+            margin-bottom: 15px;
+        }
+
+        .demo-box h3 i {
+            color: #6366f1;
+            margin-right: 8px;
+        }
+
+        .credential {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        .credential i {
+            color: #6366f1;
+            width: 20px;
+        }
+
+        .credential span {
+            font-family: monospace;
+            color: #4b5563;
+        }
+
+        .demo-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #6366f1;
+            border-radius: 30px;
+            color: #6366f1;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .demo-link:hover {
+            background: #6366f1;
+            color: white;
+        }
+
+        .note {
+            margin-top: 15px;
+            padding: 10px;
+            background: #e0f2fe;
+            border-radius: 8px;
+            color: #0369a1;
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #9ca3af;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Logo -->
+            <div class="logo">
+                <i class="fas fa-dna"></i>
+                <h2>MedSense AI</h2>
+                <p>Sign in to your account</p>
+            </div>
+
+            <!-- Alert Message -->
+            <div id="alertBox" class="alert alert-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="alertMessage"></span>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-envelope"></i>
+                        Email Address
+                    </label>
+                    <input 
+                        type="email" 
+                        class="form-control" 
+                        id="email" 
+                        name="email" 
+                        placeholder="Enter any email"
+                        required
+                    >
+                    <small style="display: block; margin-top: 5px; color: #6b7280;">
+                        <i class="fas fa-info-circle"></i> Any email works!
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-lock"></i>
+                        Password
+                    </label>
+                    <input 
+                        type="password" 
+                        class="form-control" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Enter any password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-login" id="loginButton">
+                    <span>Sign In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <!-- Loading Spinner -->
+            <div class="spinner" id="spinner">
+                <i class="fas fa-circle-notch"></i>
+                <p style="margin-top: 10px; color: #6b7280;">Signing in...</p>
+            </div>
+
+            <!-- Demo Credentials -->
+            <div class="demo-box">
+                <h3>
+                    <i class="fas fa-flask"></i>
+                    Demo Credentials
+                </h3>
+                <div class="credential">
+                    <i class="fas fa-envelope"></i>
+                    <span>demo@example.com</span>
+                </div>
+                <div class="credential">
+                    <i class="fas fa-lock"></i>
+                    <span>password123</span>
+                </div>
+                
+                <!-- Important Note -->
+                <div class="note">
+                    <i class="fas fa-lightbulb"></i>
+                    <strong>Any email works!</strong> Just enter any email and password to login.
+                </div>
+
+                <a href="/demo-login" class="demo-link">
+                    <i class="fas fa-play"></i>
+                    Try Demo Without Login
+                </a>
+            </div>
+
+            <div class="footer">
+                <p>© 2024 MedSense AI. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get elements
+        const loginForm = document.getElementById('loginForm');
+        const loginButton = document.getElementById('loginButton');
+        const spinner = document.getElementById('spinner');
+        const alertBox = document.getElementById('alertBox');
+        const alertMessage = document.getElementById('alertMessage');
+
+        // Handle form submission
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault(); // Prevent default form submission
+            
+            // Get form data
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            
+            // Validate
+            if (!email || !password) {
+                showAlert('Please enter email and password', 'error');
+                return;
+            }
+            
+            // Show loading state
+            loginButton.style.display = 'none';
+            spinner.style.display = 'block';
+            alertBox.style.display = 'none';
+            
+            // Create FormData
+            const formData = new FormData();
+            formData.append('email', email);
+            formData.append('password', password);
+            
+            try {
+                // Send login request
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                console.log('Server response:', data);
+                
+                if (data.success) {
+                    showAlert('Login successful! Redirecting...', 'success');
+                    
+                    // Redirect to upload page
+                    setTimeout(() => {
+                        window.location.href = data.redirect || '/upload';
+                    }, 1000);
+                } else {
+                    // Show error message
+                    showAlert(data.error || 'Login failed', 'error');
+                    
+                    // Reset button
+                    loginButton.style.display = 'flex';
+                    spinner.style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showAlert('Connection error. Please try again.', 'error');
+                
+                // Reset button
+                loginButton.style.display = 'flex';
+                spinner.style.display = 'none';
+            }
+        });
+
+        // Function to show alerts
+        function showAlert(message, type) {
+            alertMessage.textContent = message;
+            alertBox.className = `alert alert-${type}`;
+            alertBox.style.display = 'flex';
+            alertBox.style.alignItems = 'center';
+            alertBox.style.gap = '10px';
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                alertBox.style.display = 'none';
+            }, 5000);
+        }
+
+        // Focus on email field
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('email').focus();
+            
+            // Pre-fill demo credentials for convenience
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            
+            if (!emailInput.value) {
+                emailInput.value = 'demo@example.com';
+            }
+            if (!passwordInput.value) {
+                passwordInput.value = 'password123';
+            }
+        });
+    </script>
+</body>
+</html>
